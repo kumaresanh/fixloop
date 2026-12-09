@@ -1,0 +1,26 @@
+diff --git a/requirements.txt b/requirements.txt
+index ddfa8f4..c9a490a 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-Pillow==9.5.0
++Pillow==13.0.0
+diff --git a/thumbs.py b/thumbs.py
+index 6ec052f..372a3df 100644
+--- a/thumbs.py
++++ b/thumbs.py
+@@ -4,11 +4,12 @@ from PIL import Image, ImageDraw
+ def thumbnail(img, max_side=128):
+     w, h = img.size
+     scale = max_side / max(w, h)
+-    return img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.ANTIALIAS)
++    return img.resize((max(1, int(w * scale)), max(1, int(h * scale))), Image.Resampling.LANCZOS)
+ 
+ 
+ def label_width(text):
+     canvas = Image.new("RGB", (400, 50))
+     draw = ImageDraw.Draw(canvas)
+-    w, _h = draw.textsize(text)
++    bbox = draw.textbbox((0, 0), text)
++    w = bbox[2] - bbox[0]
+     return w

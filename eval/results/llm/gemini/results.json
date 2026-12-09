@@ -1,0 +1,56 @@
+[
+ {
+  "case": "seeded-llm-urlfix",
+  "what": "werkzeug.urls.url_fix removed in Werkzeug 3",
+  "verdict": "escalated",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "model step failed: no Gemini answer within 300s: gemini-3.6-flash: 503; gemini-3.5-flash: 503; gemini-3.5-flash: 503; gemini-3.5-flash: 503; gemini-3.5-flash: 503; gemma-4-31b-it: ReadTimeout"
+  ],
+  "review": null,
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "seconds": 341,
+  "provider": "gemini",
+  "models_used": []
+ },
+ {
+  "case": "llm-pyjwt2",
+  "what": "PyJWT 2: decode needs algorithms=; failure only visible as a wrong value",
+  "verdict": "escalated",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "model step failed: no Gemini answer within 300s: gemini-flash-latest: 503; gemini-flash-latest: quota; gemini-3.8-flash: quota; gemini-3.7-flash: quota; gemini-3.6-flash: ReadTimeout; gemini-3.6-flash: 503"
+  ],
+  "review": null,
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "seconds": 355,
+  "provider": "gemini",
+  "models_used": []
+ },
+ {
+  "case": "llm-pillow10",
+  "what": "Pillow 10 removed Image.ANTIALIAS and ImageDraw.textsize",
+  "verdict": "escalated",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "model step failed: no Gemini answer within 300s: gemini-3.6-flash: 503; gemini-3.6-flash: 503; gemini-3.5-flash: 503; gemini-3.5-flash: quota; gemma-4-31b-it: 503; gemma-4-31b-it: ReadTimeout"
+  ],
+  "review": null,
+  "calls": 0,
+  "input_tokens": 0,
+  "output_tokens": 0,
+  "cost_usd": 0.0,
+  "seconds": 323,
+  "provider": "gemini",
+  "models_used": []
+ }
+]

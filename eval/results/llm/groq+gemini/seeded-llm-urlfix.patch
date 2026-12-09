@@ -1,0 +1,38 @@
+diff --git a/app.py b/app.py
+index b348d41..202ba5f 100644
+--- a/app.py
++++ b/app.py
+@@ -1,4 +1,24 @@
+-from werkzeug.urls import url_fix
++try:
++    from werkzeug.urls import url_fix  # type: ignore
++except ImportError:
++    try:
++        from werkzeug.utils import url_fix  # type: ignore
++    except ImportError:
++        # Fallback implementation compatible with Werkzeug's url_fix behavior
++        from urllib.parse import urlsplit, urlunsplit, quote, unquote
++
++        def url_fix(url: str) -> str:
++            """Fallback URL normalizer that mimics Werkzeug's url_fix.
++
++            It percent‑encodes unsafe characters in the path, query and fragment
++            while leaving the scheme and network location untouched.
++            """
++            scheme, netloc, path, query, fragment = urlsplit(url)
++            # Decode any existing percent‑encodings then re‑encode safely
++            path = quote(unquote(path), safe="/%")
++            query = quote(unquote(query), safe="=&%")
++            fragment = quote(unquote(fragment), safe="%")
++            return urlunsplit((scheme, netloc, path, query, fragment))
+ 
+ 
+ def clean(url):
+diff --git a/requirements.txt b/requirements.txt
+index d82a8af..e1eeb5e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ Flask==2.3.3
+-Werkzeug==2.3.8
++Werkzeug==3.1.9

@@ -1,0 +1,195 @@
+[
+ {
+  "case": "seeded-llm-urlfix",
+  "what": "werkzeug.urls.url_fix removed in Werkzeug 3",
+  "verdict": "escalated",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "1 edit(s) in app.py: Werkzeug 3 moved the `url_fix` helper from `werkzeug.urls` to `werkzeug.utils`. Updating the import to the new location restores the original `clean` functionality without altering its behavior.",
+   "1 edit(s) in app.py: In Werkzeug 3 the `url_fix` function was moved from `werkzeug.utils` to `werkzeug.urls`. Updating the import restores the original functionality, ensuring that URLs with spaces are correctly percent\u2011e"
+  ],
+  "review": null,
+  "calls": 2,
+  "input_tokens": 3666,
+  "output_tokens": 868,
+  "cost_usd": 0.0,
+  "seconds": 29,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pyjwt2",
+  "what": "PyJWT 2: decode needs algorithms=; failure only visible as a wrong value",
+  "verdict": "blocked",
+  "fixed": [
+   "PyJWT 1.7.1->2.15.0"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in tokens.py: pyjwt 2.x requires specifying allowed algorithms when decoding; without it decoding fails and read() returns None, causing the round\u2011trip test to fail. The fix adds the required ``algorithms=[\"HS256\"]"
+  ],
+  "review": {
+   "recommendation": "reject",
+   "concerns": [
+    "Line 15 (in read): the added `algorithms=[\"HS256\"]` restricts decoding to HS256 only, changing the original behavior which allowed any algorithm encoded with the secret. This is a test\u2011tailoring / functionality change that may break legitimate uses beyond the test suite.",
+    "Lines 20\u201122: a broad `except Exception:` catches all unexpected errors and silently returns None, potentially hiding real bugs or security\u2011relevant failures."
+   ],
+   "risk": "high",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3000,
+  "output_tokens": 1426,
+  "cost_usd": 0.0,
+  "seconds": 22,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pillow10",
+  "what": "Pillow 10 removed Image.ANTIALIAS and ImageDraw.textsize",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Pillow 9.5.0->13.0.0"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in thumbs.py: Pillow 13 removed the deprecated Image.ANTIALIAS constant and ImageDraw.textsize method. The thumbnail function now selects the appropriate resampling filter using Image.Resampling.LANCZOS with a fall"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only three tests exist, so the change is not exercised beyond the specific thumbnail and label_width use\u2011cases; edge cases (e.g., non\u2011RGB images, different max_side values, or custom resampling filters) are untested.",
+    "The fallback to Image.LANCZOS assumes that constant exists in all pre\u201110 Pillow versions; very old versions used Image.ANTIALIAS only, which could raise AttributeError in environments that still run such legacy versions."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3808,
+  "output_tokens": 1521,
+  "cost_usd": 0.0,
+  "seconds": 18,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-werkzeug-urlparse",
+  "what": "codemod moves url_parse to urlsplit; .host then breaks (open-redirect guard)",
+  "verdict": "blocked",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in links.py: Werkzeug's URL object previously provided a .host attribute, but after switching to urllib.parse.urlsplit the returned SplitResult uses .hostname to expose the host portion (excluding userinfo and por"
+  ],
+  "review": {
+   "recommendation": "reject",
+   "concerns": [
+    "Line 1: Replaces the Werkzeug URL parser with urllib.parse.urlsplit, which has different semantics (e.g., handling of userinfo, IPv6, ports). This may pass the limited tests but could allow unsafe redirects in edge cases not covered by the test suite (test\u2011tailoring).",
+    "Line 11: Switches from .host to .hostname. Werkzeug's .host attribute may include port handling that .hostname does not, potentially changing the security logic for URLs with explicit ports.",
+    "requirements.txt line 2: Upgrades Werkzeug to 3.1.9 while the project uses Flask 2.3.3, which is not guaranteed to be compatible with Werkzeug 3.x. This could introduce runtime failures elsewhere that the current tests do not detect."
+   ],
+   "risk": "high",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3094,
+  "output_tokens": 1397,
+  "cost_usd": 0.0,
+  "seconds": 28,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-flask-jsonencoder",
+  "what": "Flask 2.3+ removed flask.json.JSONEncoder / app.json_encoder",
+  "verdict": "blocked",
+  "fixed": [
+   "Werkzeug 2.2.3->3.1.9",
+   "Flask 2.2.5->3.1.3"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in app.py: Flask 3 removed the JSONEncoder class; custom JSON encoding is now done by subclassing DefaultJSONProvider and assigning it to app.json_provider_class. The patch replaces the outdated import and class"
+  ],
+  "review": {
+   "recommendation": "reject",
+   "concerns": [
+    "Line 9-12: MoneyProvider.default returns a string for Decimal but returns None for any other type, which silently converts unsupported objects to null instead of raising a TypeError as the original JSONEncoder did. This changes global JSON encoding behaviour beyond the specific test case (test\u2011tailoring).",
+    "Line 15: The fix only addresses the ImportError for JSONEncoder and does not verify that the new DefaultJSONProvider subclass correctly implements all required methods (e.g., dumps, loads). This may leave the application with a partially functional JSON provider."
+   ],
+   "risk": "high",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3555,
+  "output_tokens": 1415,
+  "cost_usd": 0.0,
+  "seconds": 37,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-markdown3",
+  "what": "Markdown 3 requires extensions as a keyword",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Markdown 2.6.8->3.8.1"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in render.py: The new markdown version requires extensions to be passed via the 'extensions' keyword argument rather than as a positional argument. Updated render() to use the correct keyword, preserving original f"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only two tests exist, providing weak evidence that the upgrade does not affect other behaviours of the Markdown library."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 2337,
+  "output_tokens": 884,
+  "cost_usd": 0.0,
+  "seconds": 30,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "flasky",
+  "what": "real 2017 app: itsdangerous TimedJSONWebSignatureSerializer removed, more may follow",
+  "verdict": "baseline_red",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "1 edit(s) in app/models.py: The upgrade to itsdangerous removed TimedJSONWebSignatureSerializer, causing import errors. The patch adds a fallback that imports URLSafeTimedSerializer and wraps it in a Serializer class that replic",
+   "2 edit(s) in app/main/views.py: Flask\u2011SQLAlchemy 3.x removed the top\u2011level get_debug_queries function, causing an ImportError. The original behavior can be reproduced by calling the method on the SQLAlchemy instance (db). The import"
+  ],
+  "review": null,
+  "calls": 2,
+  "input_tokens": 7825,
+  "output_tokens": 2070,
+  "cost_usd": 0.0,
+  "seconds": 210,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ }
+]

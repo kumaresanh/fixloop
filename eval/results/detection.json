@@ -1,0 +1,203 @@
+{
+ "total": {
+  "pkg_tp": 188,
+  "pkg_fp": 0,
+  "pkg_fn": 0,
+  "adv_tp": 1052,
+  "adv_fp": 0,
+  "adv_fn": 1,
+  "fix_ok": 183,
+  "fix_low": 2,
+  "fix_high": 0,
+  "fix_none": 3
+ },
+ "files": [
+  {
+   "file": "airflow-2.5.0-py3.10.txt",
+   "pinned": 620,
+   "ref_pkgs": 87,
+   "our_pkgs": 87,
+   "pkg_tp": 87,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 395,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 85,
+   "fix_low": [
+    "ecdsa: ours 0.19.2 still affected by ['CVE-2024-23342']",
+    "python-jose: ours 3.4.0 still affected by ['CVE-2024-33663']"
+   ],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "dvpwa.txt",
+   "pinned": 20,
+   "ref_pkgs": 0,
+   "our_pkgs": 0,
+   "pkg_tp": 0,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 0,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 0,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "microblog-v0.15.txt",
+   "pinned": 38,
+   "ref_pkgs": 13,
+   "our_pkgs": 13,
+   "pkg_tp": 13,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 56,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 13,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "microblog-v0.23.txt",
+   "pinned": 54,
+   "ref_pkgs": 17,
+   "our_pkgs": 17,
+   "pkg_tp": 17,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 61,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 16,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": [
+    "httpie: every published release from 3.2.3 up to the latest (3.2.4) still has an advisory; no safe version exists yet"
+   ]
+  },
+  {
+   "file": "mlflow-1.30.0.txt",
+   "pinned": 0,
+   "ref_pkgs": 0,
+   "our_pkgs": 0,
+   "pkg_tp": 0,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 0,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 0,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "pygoat.txt",
+   "pinned": 32,
+   "ref_pkgs": 15,
+   "our_pkgs": 15,
+   "pkg_tp": 15,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 190,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 15,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "redash-v10.1.0.txt",
+   "pinned": 58,
+   "ref_pkgs": 17,
+   "our_pkgs": 17,
+   "pkg_tp": 17,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 92,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 16,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": [
+    "pycrypto: no advisory on this package lists a fixed version"
+   ]
+  },
+  {
+   "file": "sentry-9.1.2.txt",
+   "pinned": 9,
+   "ref_pkgs": 2,
+   "our_pkgs": 2,
+   "pkg_tp": 2,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 13,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 2,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "superset-2.0.0.txt",
+   "pinned": 101,
+   "ref_pkgs": 23,
+   "our_pkgs": 23,
+   "pkg_tp": 23,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 156,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 22,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": [
+    "flask-caching: no advisory on this package lists a fixed version"
+   ]
+  },
+  {
+   "file": "vuln-flask-app.txt",
+   "pinned": 28,
+   "ref_pkgs": 14,
+   "our_pkgs": 14,
+   "pkg_tp": 14,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 89,
+   "adv_fp": [],
+   "adv_fn": [
+    "certifi: CVE-2024-39689"
+   ],
+   "fix_ok": 14,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  },
+  {
+   "file": "vulpy.txt",
+   "pinned": 0,
+   "ref_pkgs": 0,
+   "our_pkgs": 0,
+   "pkg_tp": 0,
+   "pkg_fp": [],
+   "pkg_fn": [],
+   "adv_tp": 0,
+   "adv_fp": [],
+   "adv_fn": [],
+   "fix_ok": 0,
+   "fix_low": [],
+   "fix_high": [],
+   "fix_none": []
+  }
+ ]
+}

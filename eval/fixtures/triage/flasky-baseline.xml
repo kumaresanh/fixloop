@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="5" failures="0" skipped="0" tests="5" time="1.126" timestamp="2026-11-26T15:25:38.018458+05:30" hostname="DESKTOP-I0UHKQQ"><testcase classname="" name="tests.test_api" time="0.000"><error message="collection failure">ImportError while importing test module '{REPO}\tests\test_api.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_api.py:5: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:1: in &lt;module&gt;
+    from flask import Flask
+..\env-baseline\Lib\site-packages\flask\__init__.py:17: in &lt;module&gt;
+    from werkzeug.exceptions import abort
+..\env-baseline\Lib\site-packages\werkzeug\__init__.py:151: in &lt;module&gt;
+    __import__('werkzeug.exceptions')
+..\env-baseline\Lib\site-packages\werkzeug\exceptions.py:71: in &lt;module&gt;
+    from werkzeug.wrappers import Response
+..\env-baseline\Lib\site-packages\werkzeug\wrappers.py:26: in &lt;module&gt;
+    from werkzeug.http import HTTP_STATUS_CODES, \
+..\env-baseline\Lib\site-packages\werkzeug\http.py:1044: in &lt;module&gt;
+    from werkzeug.datastructures import Accept, HeaderSet, ETags, Authorization, \
+..\env-baseline\Lib\site-packages\werkzeug\datastructures.py:16: in &lt;module&gt;
+    from collections import Container, Iterable, MutableSet
+E   ImportError: cannot import name 'Container' from 'collections' (C:\Users\Unknown\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\collections\__init__.py)</error></testcase><testcase classname="" name="tests.test_basics" time="0.000"><error message="collection failure">ImportError while importing test module '{REPO}\tests\test_basics.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_basics.py:2: in &lt;module&gt;
+    from flask import current_app
+..\env-baseline\Lib\site-packages\flask\__init__.py:17: in &lt;module&gt;
+    from werkzeug.exceptions import abort
+..\env-baseline\Lib\site-packages\werkzeug\__init__.py:151: in &lt;module&gt;
+    __import__('werkzeug.exceptions')
+..\env-baseline\Lib\site-packages\werkzeug\exceptions.py:71: in &lt;module&gt;
+    from werkzeug.wrappers import Response
+..\env-baseline\Lib\site-packages\werkzeug\wrappers.py:26: in &lt;module&gt;
+    from werkzeug.http import HTTP_STATUS_CODES, \
+..\env-baseline\Lib\site-packages\werkzeug\http.py:1044: in &lt;module&gt;
+    from werkzeug.datastructures import Accept, HeaderSet, ETags, Authorization, \
+..\env-baseline\Lib\site-packages\werkzeug\datastructures.py:16: in &lt;module&gt;
+    from collections import Container, Iterable, MutableSet
+E   ImportError: cannot import name 'Container' from 'collections' (C:\Users\Unknown\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\collections\__init__.py)</error></testcase><testcase classname="" name="tests.test_client" time="0.000"><error message="collection failure">ImportError while importing test module '{REPO}\tests\test_client.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_client.py:3: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:1: in &lt;module&gt;
+    from flask import Flask
+..\env-baseline\Lib\site-packages\flask\__init__.py:17: in &lt;module&gt;
+    from werkzeug.exceptions import abort
+..\env-baseline\Lib\site-packages\werkzeug\__init__.py:151: in &lt;module&gt;
+    __import__('werkzeug.exceptions')
+..\env-baseline\Lib\site-packages\werkzeug\exceptions.py:71: in &lt;module&gt;
+    from werkzeug.wrappers import Response
+..\env-baseline\Lib\site-packages\werkzeug\wrappers.py:26: in &lt;module&gt;
+    from werkzeug.http import HTTP_STATUS_CODES, \
+..\env-baseline\Lib\site-packages\werkzeug\http.py:1044: in &lt;module&gt;
+    from werkzeug.datastructures import Accept, HeaderSet, ETags, Authorization, \
+..\env-baseline\Lib\site-packages\werkzeug\datastructures.py:16: in &lt;module&gt;
+    from collections import Container, Iterable, MutableSet
+E   ImportError: cannot import name 'Container' from 'collections' (C:\Users\Unknown\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\collections\__init__.py)</error></testcase><testcase classname="" name="tests.test_selenium" time="0.000"><error message="collection failure">ImportError while importing test module '{REPO}\tests\test_selenium.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_selenium.py:5: in &lt;module&gt;
+    from selenium import webdriver
+..\env-baseline\Lib\site-packages\selenium\webdriver\__init__.py:18: in &lt;module&gt;
+    from .firefox.webdriver import WebDriver as Firefox  # noqa
+..\env-baseline\Lib\site-packages\selenium\webdriver\firefox\webdriver.py:29: in &lt;module&gt;
+    from selenium.webdriver.remote.webdriver import WebDriver as RemoteWebDriver
+..\env-baseline\Lib\site-packages\selenium\webdriver\remote\webdriver.py:27: in &lt;module&gt;
+    from .remote_connection import RemoteConnection
+..\env-baseline\Lib\site-packages\selenium\webdriver\remote\remote_connection.py:24: in &lt;module&gt;
+    import urllib3
+..\env-baseline\Lib\site-packages\urllib3\__init__.py:8: in &lt;module&gt;
+    from .connectionpool import (
+..\env-baseline\Lib\site-packages\urllib3\connectionpool.py:29: in &lt;module&gt;
+    from .connection import (
+..\env-baseline\Lib\site-packages\urllib3\connection.py:39: in &lt;module&gt;
+    from .util.ssl_ import (
+..\env-baseline\Lib\site-packages\urllib3\util\__init__.py:3: in &lt;module&gt;
+    from .connection import is_connection_dropped
+..\env-baseline\Lib\site-packages\urllib3\util\connection.py:3: in &lt;module&gt;
+    from .wait import wait_for_read
+..\env-baseline\Lib\site-packages\urllib3\util\wait.py:1: in &lt;module&gt;
+    from .selectors import (
+..\env-baseline\Lib\site-packages\urllib3\util\selectors.py:14: in &lt;module&gt;
+    from collections import namedtuple, Mapping
+E   ImportError: cannot import name 'Mapping' from 'collections' (C:\Users\Unknown\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\collections\__init__.py)</error></testcase><testcase classname="" name="tests.test_user_model" time="0.000"><error message="collection failure">ImportError while importing test module '{REPO}\tests\test_user_model.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+..\..\..\..\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\importlib\__init__.py:126: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+tests\test_user_model.py:4: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:1: in &lt;module&gt;
+    from flask import Flask
+..\env-baseline\Lib\site-packages\flask\__init__.py:17: in &lt;module&gt;
+    from werkzeug.exceptions import abort
+..\env-baseline\Lib\site-packages\werkzeug\__init__.py:151: in &lt;module&gt;
+    __import__('werkzeug.exceptions')
+..\env-baseline\Lib\site-packages\werkzeug\exceptions.py:71: in &lt;module&gt;
+    from werkzeug.wrappers import Response
+..\env-baseline\Lib\site-packages\werkzeug\wrappers.py:26: in &lt;module&gt;
+    from werkzeug.http import HTTP_STATUS_CODES, \
+..\env-baseline\Lib\site-packages\werkzeug\http.py:1044: in &lt;module&gt;
+    from werkzeug.datastructures import Accept, HeaderSet, ETags, Authorization, \
+..\env-baseline\Lib\site-packages\werkzeug\datastructures.py:16: in &lt;module&gt;
+    from collections import Container, Iterable, MutableSet
+E   ImportError: cannot import name 'Container' from 'collections' (C:\Users\Unknown\AppData\Roaming\uv\python\cpython-3.11.18-windows-x86_64-none\Lib\collections\__init__.py)</error></testcase></testsuite></testsuites>

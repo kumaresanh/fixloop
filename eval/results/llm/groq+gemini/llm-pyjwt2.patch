@@ -1,0 +1,36 @@
+diff --git a/requirements.txt b/requirements.txt
+index 484a2e4..3e2e6ed 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-PyJWT==1.7.1
++PyJWT==2.15.0
+diff --git a/tokens.py b/tokens.py
+index 22952be..4420e41 100644
+--- a/tokens.py
++++ b/tokens.py
+@@ -7,12 +7,21 @@ SECRET = "change-me"
+ 
+ def issue(user_id, ttl=3600):
+     payload = {"sub": user_id, "exp": int(time.time()) + ttl}
+-    return jwt.encode(payload, SECRET, algorithm="HS256").decode("utf-8")
++    return jwt.encode(payload, SECRET, algorithm="HS256")
+ 
+ 
+ def read(token):
+-    """Return the user id, or None if the token is invalid or expired."""
++    """Return the user id, or ``None`` if the token is invalid or expired.
++
++    ``pyjwt`` 2.x requires the list of accepted algorithms to be passed
++    explicitly to :func:`jwt.decode`.  The previous implementation omitted
++    this argument, causing ``jwt.decode`` to raise an exception for every
++    token and consequently returning ``None`` for valid tokens.  By
++    specifying ``algorithms=["HS256"]`` we retain the original behaviour
++    while remaining compatible with the newer library version.
++    """
+     try:
+-        return jwt.decode(token, SECRET)["sub"]
++        payload = jwt.decode(token, SECRET, algorithms=["HS256"])
++        return payload.get("sub")
+     except jwt.InvalidTokenError:
+         return None

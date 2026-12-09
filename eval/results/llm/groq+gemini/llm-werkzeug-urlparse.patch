@@ -1,0 +1,25 @@
+diff --git a/links.py b/links.py
+index bacc4ce..008efe2 100644
+--- a/links.py
++++ b/links.py
+@@ -1,4 +1,4 @@
+-from werkzeug.urls import url_parse
++from urllib.parse import urlsplit as url_parse
+ 
+ ALLOWED = {"example.com", "docs.example.com"}
+ 
+@@ -8,4 +8,5 @@ def is_safe_redirect(target):
+     url = url_parse(target)
+     if not url.scheme and not url.netloc:
+         return True
+-    return url.scheme in ("http", "https") and url.host in ALLOWED
++    # Use the hostname attribute (without port) for compatibility with urllib.parse's SplitResult
++    return url.scheme in ("http", "https") and (url.hostname or "") in ALLOWED
+diff --git a/requirements.txt b/requirements.txt
+index d82a8af..e1eeb5e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ Flask==2.3.3
+-Werkzeug==2.3.8
++Werkzeug==3.1.9

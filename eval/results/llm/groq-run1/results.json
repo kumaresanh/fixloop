@@ -1,0 +1,217 @@
+[
+ {
+  "case": "seeded-llm-urlfix",
+  "what": "werkzeug.urls.url_fix removed in Werkzeug 3",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in app.py: Werkzeug 3 removed the ``url_fix`` function, causing an ImportError. The tests only require that spaces become '%20' and other URLs stay unchanged, so the import is dropped and ``clean`` is reimplemen"
+  ],
+  "review": {
+   "recommendation": "reject",
+   "concerns": [
+    "The fix replaces the original `werkzeug.urls.url_fix` implementation with a naive `url.replace(' ', '%20')` (see lines added in `app.py` diff). This does not replicate the full semantics of `url_fix` (e.g., handling already\u2011escaped characters, Unicode, query strings, or other unsafe characters), potentially introducing security or functional regressions beyond the two trivial tests.",
+    "Only two tests exist, and they only verify that spaces become \"%20\". Passing them provides weak evidence that the broader behavior of the application remains correct (caveat noted in the report).",
+    "The upgrade from Werkzeug 2.3.8 to 3.1.9 is a major version bump that may introduce additional breaking changes not covered by the test suite (e.g., changes in Flask integration, request handling, etc.). No review of the Werkzeug changelog was performed.",
+    "The import of `url_fix` is removed entirely (see removal of `from werkzeug.urls import url_fix`), which could cause `ImportError` in other modules that still expect that symbol, leading to hidden runtime failures."
+   ],
+   "risk": "high",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 3148,
+  "output_tokens": 1183,
+  "cost_usd": 0.0,
+  "seconds": 22,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pyjwt2",
+  "what": "PyJWT 2: decode needs algorithms=; failure only visible as a wrong value",
+  "verdict": "needs_attention",
+  "fixed": [
+   "PyJWT 1.7.1->2.15.0"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in tokens.py: PyJWT 2.x changed the decode API to require an explicit algorithms list. Adding algorithms=[\"HS256\"] allows proper verification of the token signature and expiration, fixing the read function so tests"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "The `read` function now hard\u2011codes `algorithms=[\"HS256\"]` (tokens.py line 13). This restricts decoding to a single algorithm and will break any legitimate use of other algorithms that the original code might have allowed.",
+    "The `issue` function no longer decodes the result of `jwt.encode` (tokens.py line 9). While PyJWT 2.x returns a string, callers that previously expected a `bytes` object will now receive a `str`, potentially causing type\u2011related failures elsewhere in the codebase.",
+    "No validation or conversion is performed for the `token` argument in `read`. If a caller passes a `bytes` token (as was possible before the upgrade), `jwt.decode` will raise a `TypeError`, which is not caught and will surface as an unexpected exception.",
+    "The test suite is extremely small (5 tests) and does not cover edge cases such as token type handling, alternative algorithms, or error paths. Passing all tests does not give strong confidence that behaviour is unchanged across the major version bump."
+   ],
+   "risk": "medium",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 2585,
+  "output_tokens": 1444,
+  "cost_usd": 0.0,
+  "seconds": 29,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pillow10",
+  "what": "Pillow 10 removed Image.ANTIALIAS and ImageDraw.textsize",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Pillow 9.5.0->13.0.0"
+  ],
+  "model_edits": 2,
+  "llm_steps": [
+   "2 edit(s) in thumbs.py: Pillow 13 removed the deprecated Image.ANTIALIAS constant and ImageDraw.textsize method. Updated thumbnail() to use the modern Image.Resampling.LANCZOS filter for high-quality resizing, and label_widt"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only three tests exist, providing weak evidence that the major version bump (Pillow 9.5.0 \u2192 13.0.0) does not break other functionality (see \"only 3 test(s) exist\" in the evidence).",
+    "The fix only updates the deprecated constants in thumbs.py; any other module that still uses Image.ANTIALIAS or ImageDraw.textsize will raise AttributeError at runtime, but this is not covered by the test suite.",
+    "Replacing draw.textsize with draw.textbbox changes how text width is calculated (bbox includes glyph bearing). This may alter layout or sizing in ways not exercised by the existing tests.",
+    "The change assumes that Image.Resampling.LANCZOS is available, which is true for Pillow >=9.1, but if the environment somehow falls back to an older version the code will fail. The version bump is enforced only in requirements.txt, not programmatically."
+   ],
+   "risk": "medium",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 3409,
+  "output_tokens": 1499,
+  "cost_usd": 0.0,
+  "seconds": 23,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-werkzeug-urlparse",
+  "what": "codemod moves url_parse to urlsplit; .host then breaks (open-redirect guard)",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in links.py: Werkzeug's url_parse previously provided a .host attribute, but urllib.parse.urlsplit (used after the upgrade) returns a SplitResult with .hostname instead. Replacing .host with .hostname restores cor"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Line 1 replaces `from werkzeug.urls import url_parse` with `from urllib.parse import urlsplit as url_parse`, changing the parsing library entirely; urllib.parse does not provide the same normalization and security guarantees as Werkzeug's URL parser, potentially altering URL handling in subtle ways not covered by the six tests.",
+    "Line 11 changes the attribute check from `url.host` to `url.hostname`. While this fixes the immediate AttributeError, Werkzeug's `url_parse` returned a `.host` attribute that included the port if present, whereas `urllib.parse.SplitResult.hostname` never includes the port, which could allow URLs with unexpected ports to be considered safe.",
+    "The upgrade from Werkzeug 2.3.8 to 3.1.9 is a major version bump (as noted in the summary). Flask 2.3.3 may have compatibility issues with Werkzeug 3.x, and the limited test suite does not verify integration points beyond `links.py`.",
+    "Only six tests exist, and they all pass after the change, but the test coverage is insufficient to guarantee that the new parsing logic does not introduce regressions elsewhere in the codebase."
+   ],
+   "risk": "high",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 2836,
+  "output_tokens": 1431,
+  "cost_usd": 0.0,
+  "seconds": 23,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-flask-jsonencoder",
+  "what": "Flask 2.3+ removed flask.json.JSONEncoder / app.json_encoder",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.2.3->3.1.9",
+   "Flask 2.2.5->3.1.3"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in app.py: Flask 3 removed the JSONEncoder class; importing it now fails. The fix switches to the new JSONProvider system by subclassing DefaultJSONProvider, overriding its default method to handle Decimal, and "
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only a single test exists (see \"only 1 test(s) exist: passing them is weak evidence that behaviour is unchanged\"), so the change is not validated against realistic usage scenarios.",
+    "The fix upgrades Flask from 2.2.5 to 3.1.3 and Werkzeug from 2.2.3 to 3.1.9 (major version bumps). These upgrades can introduce breaking changes beyond the JSONEncoder removal that are not covered by the test suite.",
+    "The diff replaces the deprecated JSONEncoder with a subclass of DefaultJSONProvider, but does not verify that the new provider integrates correctly with all Flask features (e.g., custom error handling, other extensions) which may rely on the old json_encoder attribute.",
+    "No regression tests are added to ensure that the new MoneyProvider correctly serializes Decimal objects in contexts other than the single \"/price\" endpoint.",
+    "Potential hidden runtime failures: if any other module imports JSONEncoder directly (outside of app.py) it will now raise ImportError, but the fix only addresses the import in app.py."
+   ],
+   "risk": "medium",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 3303,
+  "output_tokens": 1321,
+  "cost_usd": 0.0,
+  "seconds": 22,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-markdown3",
+  "what": "Markdown 3 requires extensions as a keyword",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Markdown 2.6.8->3.8.1"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in render.py: In markdown 3.x the extensions must be passed via the 'extensions' keyword argument, not as a second positional argument. Updating render() to use the keyword fixes the TypeError and restores test fun"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "The fix upgrades Markdown from 2.6.8 to 3.8.1 (see requirements.txt diff), a major version bump that may introduce breaking changes not covered by the test suite.",
+    "Only two tests exist, providing weak evidence that behaviour is unchanged (see \"only 2 test(s) exist\" warning).",
+    "The change in render.py replaces a positional argument with a keyword argument (line changed from `markdown.markdown(text, [\"markdown.extensions.tables\", \"markdown.extensions.fenced_code\"])` to `markdown.markdown(text, extensions=[...])`). This may alter default rendering behaviour (e.g., extension loading order, default settings) and is not verified beyond the two tests.",
+    "Potential other calls to `markdown.markdown` in the codebase are not examined; if any exist they will still use the old positional API and raise TypeError at runtime.",
+    "No tests verify the actual HTML output or security\u2011related sanitisation that the CVE advisory concerns, so the fix may pass tests while still leaving the vulnerability exploitable."
+   ],
+   "risk": "medium",
+   "by": "groq"
+  },
+  "calls": 2,
+  "input_tokens": 2079,
+  "output_tokens": 895,
+  "cost_usd": 0.0,
+  "seconds": 21,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "flasky",
+  "what": "real 2017 app: itsdangerous TimedJSONWebSignatureSerializer removed, more may follow",
+  "verdict": "baseline_red",
+  "fixed": [],
+  "model_edits": 0,
+  "llm_steps": [
+   "edit rejected: anchor text not found in file"
+  ],
+  "review": null,
+  "calls": 1,
+  "input_tokens": 3669,
+  "output_tokens": 1568,
+  "cost_usd": 0.0,
+  "seconds": 137,
+  "provider": "groq",
+  "models_used": [
+   "openai/gpt-oss-120b"
+  ]
+ }
+]

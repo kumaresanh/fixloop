@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="5" failures="0" skipped="0" tests="5" time="2.339" timestamp="2026-11-26T15:26:52.221246+05:30" hostname="DESKTOP-I0UHKQQ"><testcase classname="" name="tests.test_api" time="0.000"><error message="collection failure">tests\test_api.py:5: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:8: in &lt;module&gt;
+    from config import config
+config.py:42: in &lt;module&gt;
+    class ProductionConfig(Config):
+config.py:45: in ProductionConfig
+    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen os&gt;:679: in __getitem__
+    ???
+E   KeyError: 'SERVER_NAME'</error></testcase><testcase classname="" name="tests.test_basics" time="0.000"><error message="collection failure">tests\test_basics.py:3: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:8: in &lt;module&gt;
+    from config import config
+config.py:42: in &lt;module&gt;
+    class ProductionConfig(Config):
+config.py:45: in ProductionConfig
+    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen os&gt;:679: in __getitem__
+    ???
+E   KeyError: 'SERVER_NAME'</error></testcase><testcase classname="" name="tests.test_client" time="0.000"><error message="collection failure">tests\test_client.py:3: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:8: in &lt;module&gt;
+    from config import config
+config.py:42: in &lt;module&gt;
+    class ProductionConfig(Config):
+config.py:45: in ProductionConfig
+    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen os&gt;:679: in __getitem__
+    ???
+E   KeyError: 'SERVER_NAME'</error></testcase><testcase classname="" name="tests.test_selenium" time="0.000"><error message="collection failure">tests\test_selenium.py:6: in &lt;module&gt;
+    from app import create_app, db, fake
+app\__init__.py:8: in &lt;module&gt;
+    from config import config
+config.py:42: in &lt;module&gt;
+    class ProductionConfig(Config):
+config.py:45: in ProductionConfig
+    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen os&gt;:679: in __getitem__
+    ???
+E   KeyError: 'SERVER_NAME'</error></testcase><testcase classname="" name="tests.test_user_model" time="0.000"><error message="collection failure">tests\test_user_model.py:4: in &lt;module&gt;
+    from app import create_app, db
+app\__init__.py:8: in &lt;module&gt;
+    from config import config
+config.py:42: in &lt;module&gt;
+    class ProductionConfig(Config):
+config.py:45: in ProductionConfig
+    SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+&lt;frozen os&gt;:679: in __getitem__
+    ???
+E   KeyError: 'SERVER_NAME'</error></testcase></testsuite></testsuites>

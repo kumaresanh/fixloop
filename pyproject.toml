@@ -1,0 +1,28 @@
+[project]
+name = "fixloop"
+version = "0.1.0"
+description = "Find software problems, fix them, prove the fix works, and let a person decide."
+requires-python = ">=3.11"
+dependencies = ["httpx>=0.27", "packaging>=23", "uv>=0.4"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=2.0"]
+app = ["PySide6-Essentials>=6.6"]
+build = ["pyinstaller>=6"]
+dev = ["pytest>=8", "pip-audit>=2.7"]
+
+[project.scripts]
+fixloop = "fixloop.cli:main"
+
+[project.gui-scripts]
+fixloop-app = "fixloop.app.main:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fixloop*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

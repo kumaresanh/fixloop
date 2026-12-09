@@ -1,0 +1,80 @@
+# fixloop: NEEDS ATTENTION
+
+Run `llm-markdown3-20261126-172023-8d6b8f` on `D:\vscodemanagement\projects\fixloop\eval\cases\llm-markdown3` · 30s
+
+**Why this verdict**
+- only 2 test(s) exist: passing them is weak evidence that behaviour is unchanged
+- major-version upgrade(s), read the changelog: Markdown 2.6.8->3.8.1
+- 1 code edit(s) written by a model; review them line by line
+- reviewer (needs_review): Only two tests exist, providing weak evidence that the upgrade does not affect other behaviours of the Markdown library.
+
+## Fixed and verified
+| Package | From | To | Change | Severity | Advisories |
+|---|---|---|---|---|---|
+| Markdown | 2.6.8 | 3.8.1 | major | MEDIUM | CVE-2025-69534 |
+
+- **Markdown**: smallest published release >= 3.8.1 with no remaining advisory
+
+## Gates
+| Check | Result | Detail |
+|---|---|---|
+| Environment installs with new versions | pass | installed and ran |
+| Previously passing tests still pass | pass | 2 passed before, all still pass |
+| No tests lost | pass | 2 before, 2 after |
+| Targeted advisories resolved (rescan) | pass | all 1 advisories cleared at the versions actually installed |
+| No new advisories in installed set (rescan) | pass | 1 advisories before, 0 after across all installed packages |
+| Only expected files changed | pass | none outside scope |
+| No secrets added | pass | none |
+| Tests not weakened | pass | no tests removed, skipped or loosened |
+| No dangerous calls added | pass | none |
+| Diff within size cap | pass | 4 changed lines (cap 400) |
+
+## Caveats
+- only 2 test(s) exist: passing them is weak evidence that behaviour is unchanged
+- major-version upgrade(s), read the changelog: Markdown 2.6.8->3.8.1
+- 1 code edit(s) written by a model; review them line by line
+
+## Tests before and after
+| | ran | passed | failed | errors | skipped |
+|---|---|---|---|---|---|
+| before | True | 2 | 0 | 0 | 0 |
+| after | True | 2 | 0 | 0 | 0 |
+
+## What was tried
+1. **[all] bump** — Markdown->3.8.1 → tests: 0 passed, 2 failed, 0 errors
+2. **[all] llm** — 1 edit(s) in render.py: The new markdown version requires extensions to be passed via the 'extensions' keyword argument rather than as a positional argument. Updated render() to use the correct keyword, preserving original f → tests: 2 passed, 0 failed, 0 errors
+
+## Root-cause analysis (of the failures met on the way)
+- **17%** unexplained failure: TypeError markdown() takes 1 positional argument but 2 were given — at `render.py:5`
+  - TypeError: markdown() takes 1 positional argument but 2 were given
+  - call site render.py:5: return markdown.markdown(text, ["markdown.extensions.tables", "markdown.extensions.fenced_code"])
+  - same error in 2 of 2 failing tests
+
+## Adversarial review
+Recommendation: **needs_review** (risk medium)
+- Only two tests exist, providing weak evidence that the upgrade does not affect other behaviours of the Markdown library.
+
+## Diff
+```diff
+diff --git a/render.py b/render.py
+index f39bca9..dca9076 100644
+--- a/render.py
++++ b/render.py
+@@ -2,4 +2,4 @@ import markdown
+ 
+ 
+ def render(text):
+-    return markdown.markdown(text, ["markdown.extensions.tables", "markdown.extensions.fenced_code"])
++    return markdown.markdown(text, extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code"])
+diff --git a/requirements.txt b/requirements.txt
+index 1ce27cb..de97502 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-Markdown==2.6.8
++Markdown==3.8.1
+
+```
+
+---
+Decide with `fixloop decide <run-dir> accept|reject --by <name> --reason "..."`. Nothing is merged or pushed until a person accepts.

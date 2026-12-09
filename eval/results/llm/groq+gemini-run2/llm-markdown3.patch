@@ -1,0 +1,20 @@
+diff --git a/render.py b/render.py
+index f39bca9..acbf4f3 100644
+--- a/render.py
++++ b/render.py
+@@ -2,4 +2,7 @@ import markdown
+ 
+ 
+ def render(text):
+-    return markdown.markdown(text, ["markdown.extensions.tables", "markdown.extensions.fenced_code"])
++    # The newer `markdown` library expects extensions to be passed as a keyword argument.
++    # Passing them positionally (as was allowed in older versions) raises a TypeError.
++    # We forward the list of desired extensions using the `extensions` keyword to retain the original behaviour.
++    return markdown.markdown(text, extensions=["markdown.extensions.tables", "markdown.extensions.fenced_code"])
+diff --git a/requirements.txt b/requirements.txt
+index 1ce27cb..de97502 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1 +1 @@
+-Markdown==2.6.8
++Markdown==3.8.1

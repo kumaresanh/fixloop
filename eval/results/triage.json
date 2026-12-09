@@ -1,0 +1,216 @@
+[
+ {
+  "fixture": "wzurls-attempt1",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true,
+   "location": true
+  },
+  "top": {
+   "cause": "breaking change in werkzeug 2.3.8 -> 3.1.9: ImportError cannot import name 'url_quote' from 'werkzeug.urls' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-wz\\env-attempt1\\Lib\\site-packages\\werkzeug\\urls.py)",
+   "confidence": 0.9,
+   "evidence": [
+    "ImportError: cannot import name 'url_quote' from 'werkzeug.urls' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-wz\\env-attempt1\\Lib\\site-packages\\werkzeug\\urls.py)",
+    "the failing name belongs to werkzeug, which changed 2.3.8 -> 3.1.9",
+    "call site app.py:2: from werkzeug.urls import url_quote",
+    "known breaking change werkzeug3-urls: Werkzeug 3.0 removed its URL helpers in favour of urllib.parse. (failure matches 'cannot import name 'url_quote' from 'werkzeug.urls'' and werkzeug crossed 3.0.0)"
+   ],
+   "location": "app.py:2",
+   "package": "werkzeug",
+   "suggested_fix": "apply codemod werkzeug3-urls: Werkzeug 3.0 removed its URL helpers in favour of urllib.parse.",
+   "via": null,
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flask22-attempt1",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "breaking change in werkzeug 2.2.3 -> 3.1.9: AttributeError module 'werkzeug' has no attribute '__version__'",
+   "confidence": 0.6,
+   "evidence": [
+    "AttributeError: module 'werkzeug' has no attribute '__version__'",
+    "the failing name belongs to werkzeug, which changed 2.2.3 -> 3.1.9",
+    "the break is inside flask (not upgraded), which uses the old werkzeug API (flask/testing.py:116)"
+   ],
+   "location": null,
+   "package": "werkzeug",
+   "suggested_fix": "co-upgrade flask to a release that supports werkzeug 3.1.9",
+   "via": "flask",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-all-1",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "pinned library dominate is incompatible here: ImportError cannot import name 'Callable' from 'collections' (C:\\Users\\Unknown\\AppData\\Roaming\\uv\\python\\cpython-3.11.18-windows-x86_64-none\\Lib\\collections\\__init__.py)",
+   "confidence": 0.7,
+   "evidence": [
+    "ImportError: cannot import name 'Callable' from 'collections' (C:\\Users\\Unknown\\AppData\\Roaming\\uv\\python\\cpython-3.11.18-windows-x86_64-none\\Lib\\collections\\__init__.py)",
+    "call site app/__init__.py:2: from flask_bootstrap import Bootstrap",
+    "same error in 5 of 5 failing tests",
+    "raised inside pinned library dominate (dominate/dom_tag.py:23); no upgraded package is involved, so dominate itself is incompatible with this interpreter or the new dependency set"
+   ],
+   "location": "app/__init__.py:2",
+   "package": null,
+   "suggested_fix": "co-upgrade dominate to a release that works here",
+   "via": "dominate",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-all-2",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "breaking change in jinja2 2.9.6 -> 3.1.6: ImportError cannot import name 'Markup' from 'jinja2' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-2\\Lib\\site-packages\\jinja2\\__init__.py)",
+   "confidence": 0.95,
+   "evidence": [
+    "ImportError: cannot import name 'Markup' from 'jinja2' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-2\\Lib\\site-packages\\jinja2\\__init__.py)",
+    "the failing name belongs to jinja2, which changed 2.9.6 -> 3.1.6",
+    "call site app/__init__.py:4: from flask_moment import Moment",
+    "known breaking change jinja31-removed: Jinja 3.1 removed Markup/escape (use markupsafe) and the context decorators (use pass_*). (failure matches 'cannot import name 'Markup' from 'jinja2'' and jinja2 crossed 3.1.0)",
+    "same error in 5 of 5 failing tests",
+    "the break is inside flask-moment (not upgraded), which uses the old jinja2 API (flask_moment.py:3)"
+   ],
+   "location": "app/__init__.py:4",
+   "package": "jinja2",
+   "suggested_fix": "apply codemod jinja31-removed: Jinja 3.1 removed Markup/escape (use markupsafe) and the context decorators (use pass_*).",
+   "via": "flask-moment",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-all-5",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true,
+   "inside": true
+  },
+  "top": {
+   "cause": "breaking change in sqlalchemy 1.1.11 -> 1.3.0: AttributeError module 'time' has no attribute 'clock'",
+   "confidence": 0.75,
+   "evidence": [
+    "AttributeError: module 'time' has no attribute 'clock'",
+    "exception raised inside sqlalchemy (sqlalchemy/util/compat.py:331), which changed 1.1.11 -> 1.3.0",
+    "call site app/__init__.py:5: from flask_sqlalchemy import SQLAlchemy",
+    "same error in 5 of 5 failing tests"
+   ],
+   "location": "app/__init__.py:5",
+   "package": "sqlalchemy",
+   "suggested_fix": null,
+   "via": null,
+   "inside": true
+  }
+ },
+ {
+  "fixture": "flasky-all-6",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "breaking change in flask 0.12.2 -> 3.1.3: ImportError cannot import name '_app_ctx_stack' from 'flask' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-6\\Lib\\site-packages\\flask\\__init__.py)",
+   "confidence": 0.85,
+   "evidence": [
+    "ImportError: cannot import name '_app_ctx_stack' from 'flask' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-6\\Lib\\site-packages\\flask\\__init__.py)",
+    "the failing name belongs to flask, which changed 0.12.2 -> 3.1.3",
+    "call site app/__init__.py:5: from flask_sqlalchemy import SQLAlchemy",
+    "same error in 5 of 5 failing tests",
+    "the break is inside flask-sqlalchemy (not upgraded), which uses the old flask API (flask_sqlalchemy/__init__.py:24)"
+   ],
+   "location": "app/__init__.py:5",
+   "package": "flask",
+   "suggested_fix": "co-upgrade flask-sqlalchemy to a release that supports flask 3.1.3",
+   "via": "flask-sqlalchemy",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-all-8",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "breaking change in flask 0.12.2 -> 3.1.3: ImportError cannot import name '_request_ctx_stack' from 'flask' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-8\\Lib\\site-packages\\flask\\__init__.py)",
+   "confidence": 0.85,
+   "evidence": [
+    "ImportError: cannot import name '_request_ctx_stack' from 'flask' (C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-fk\\env-all-8\\Lib\\site-packages\\flask\\__init__.py)",
+    "the failing name belongs to flask, which changed 0.12.2 -> 3.1.3",
+    "call site app/__init__.py:6: from flask_login import LoginManager",
+    "same error in 5 of 5 failing tests",
+    "the break is inside flask-login (not upgraded), which uses the old flask API (flask_login/login_manager.py:12)"
+   ],
+   "location": "app/__init__.py:6",
+   "package": "flask",
+   "suggested_fix": "co-upgrade flask-login to a release that supports flask 3.1.3",
+   "via": "flask-login",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-baseline",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true
+  },
+  "top": {
+   "cause": "pinned library werkzeug is incompatible here: ImportError cannot import name 'Container' from 'collections' (C:\\Users\\Unknown\\AppData\\Roaming\\uv\\python\\cpython-3.11.18-windows-x86_64-none\\Lib\\collections\\__init__.py)",
+   "confidence": 0.7,
+   "evidence": [
+    "ImportError: cannot import name 'Container' from 'collections' (C:\\Users\\Unknown\\AppData\\Roaming\\uv\\python\\cpython-3.11.18-windows-x86_64-none\\Lib\\collections\\__init__.py)",
+    "call site app/__init__.py:1: from flask import Flask",
+    "known interpreter change py310-collections-abc: Python 3.10 removed the ABC aliases from collections; they live in collections.abc.",
+    "same error in 4 of 5 failing tests",
+    "raised inside pinned library werkzeug (werkzeug/datastructures.py:16); no upgraded package is involved, so werkzeug itself is incompatible with this interpreter or the new dependency set"
+   ],
+   "location": "app/__init__.py:1",
+   "package": null,
+   "suggested_fix": "co-upgrade werkzeug to a release that works here",
+   "via": "werkzeug",
+   "inside": false
+  }
+ },
+ {
+  "fixture": "flasky-all-11",
+  "ok": true,
+  "checks": {
+   "package": true,
+   "via": true,
+   "location": true,
+   "no false blame": true
+  },
+  "top": {
+   "cause": "unexplained failure: KeyError 'SERVER_NAME'",
+   "confidence": 0.18,
+   "evidence": [
+    "KeyError: 'SERVER_NAME'",
+    "call site config.py:45: SERVER_NAME = os.environ['SERVER_NAME']  # configure the domain name in use",
+    "same error in 5 of 5 failing tests"
+   ],
+   "location": "config.py:45",
+   "package": null,
+   "suggested_fix": null,
+   "via": null,
+   "inside": false
+  }
+ }
+]

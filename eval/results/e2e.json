@@ -1,0 +1,99 @@
+[
+ {
+  "case": "microblog-v0.15",
+  "goal": "real app; all fixable advisories fixed, tests hold, rescan clean",
+  "ok": true,
+  "verdict": "needs_attention",
+  "fixed": [
+   "PyJWT 2.8.0->2.15.0",
+   "certifi 2023.11.17->2026.10.18",
+   "Mako 1.3.0->1.4.2",
+   "Werkzeug 3.0.1->3.1.9",
+   "dnspython 2.4.2->2.9.2",
+   "setuptools 68.2.2->84.1.0",
+   "urllib3 2.1.0->2.8.0",
+   "Jinja2 3.1.2->3.1.6",
+   "aiosmtpd 1.4.4.post2->1.4.6",
+   "idna 3.4->3.15",
+   "python-dotenv 1.0.0->1.2.2",
+   "requests 2.31.0->2.33.0",
+   "Flask 3.0.0->3.1.3"
+  ],
+  "coupgrades": [
+   "itsdangerous 2.1.2->2.2.0",
+   "blinker 1.7.0->1.9.0"
+  ],
+  "codemods": [],
+  "escalated": 0,
+  "advisories_cleared": 56,
+  "tests": {
+   "before": 4,
+   "after": 4
+  },
+  "cycles": 3,
+  "seconds": 66,
+  "report": "C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-e2e-microblog-v0.15-rc8w3lam\\REPORT.md"
+ },
+ {
+  "case": "seeded-werkzeug-urls",
+  "goal": "Werkzeug 3 break in project code repaired by codemod, verified",
+  "ok": true,
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "coupgrades": [],
+  "codemods": [
+   "werkzeug3-urls"
+  ],
+  "escalated": 0,
+  "advisories_cleared": 7,
+  "tests": {
+   "before": 2,
+   "after": 2
+  },
+  "cycles": 2,
+  "seconds": 17,
+  "report": "C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-e2e-seeded-werkzeug-urls-x94p9_bs\\REPORT.md"
+ },
+ {
+  "case": "seeded-flask22-coupgrade",
+  "goal": "Werkzeug 3 break inside Flask 2.2 repaired by co-upgrading Flask",
+  "ok": true,
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.2.3->3.1.9"
+  ],
+  "coupgrades": [
+   "Flask 2.2.5->3.1.3"
+  ],
+  "codemods": [],
+  "escalated": 0,
+  "advisories_cleared": 8,
+  "tests": {
+   "before": 1,
+   "after": 1
+  },
+  "cycles": 2,
+  "seconds": 19,
+  "report": "C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-e2e-seeded-flask22-coupgrade-4qj52qhs\\REPORT.md"
+ },
+ {
+  "case": "flasky",
+  "goal": "2017 pins, red baseline: no unverified change; report names how far it got and the blocker",
+  "ok": true,
+  "verdict": "baseline_red",
+  "fixed": [],
+  "coupgrades": [],
+  "codemods": [],
+  "escalated": 18,
+  "advisories_cleared": 0,
+  "tests": {
+   "before": 0,
+   "after": 0
+  },
+  "cycles": 30,
+  "seconds": 151,
+  "report": "C:\\Users\\Unknown\\AppData\\Local\\Temp\\fl-e2e-flasky-wg2i_aer\\REPORT.md"
+ }
+]

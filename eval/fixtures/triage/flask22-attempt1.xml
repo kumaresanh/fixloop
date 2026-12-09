@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="1.184" timestamp="2026-11-26T14:42:54.053516+05:30" hostname="DESKTOP-I0UHKQQ"><testcase classname="tests.test_app" name="test_health" time="0.014"><failure message="AttributeError: module 'werkzeug' has no attribute '__version__'">def test_health():
+&gt;       r = app.test_client().get("/health")
+            ^^^^^^^^^^^^^^^^^
+
+tests\test_app.py:5: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\env-attempt1\Lib\site-packages\flask\app.py:1252: in test_client
+    return cls(  # type: ignore
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;FlaskClient &lt;Flask 'app'&gt;&gt;
+args = (&lt;Flask 'app'&gt;, &lt;class 'flask.wrappers.Response'&gt;)
+kwargs = {'use_cookies': True}
+
+    def __init__(self, *args: t.Any, **kwargs: t.Any) -&gt; None:
+        super().__init__(*args, **kwargs)
+        self.preserve_context = False
+        self._new_contexts: t.List[t.ContextManager[t.Any]] = []
+        self._context_stack = ExitStack()
+        self.environ_base = {
+            "REMOTE_ADDR": "127.0.0.1",
+&gt;           "HTTP_USER_AGENT": f"werkzeug/{werkzeug.__version__}",
+                                           ^^^^^^^^^^^^^^^^^^^^
+        }
+E       AttributeError: module 'werkzeug' has no attribute '__version__'
+
+..\env-attempt1\Lib\site-packages\flask\testing.py:116: AttributeError</failure></testcase></testsuite></testsuites>

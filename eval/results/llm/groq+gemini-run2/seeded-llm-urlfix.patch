@@ -1,0 +1,45 @@
+diff --git a/app.py b/app.py
+index b348d41..ae51bbb 100644
+--- a/app.py
++++ b/app.py
+@@ -1,6 +1,30 @@
+-from werkzeug.urls import url_fix
++try:
++    # Werkzeug < 3.0
++    from werkzeug.urls import url_fix
++except ImportError:  # pragma: no cover
++    # Werkzeug 3.x removed ``url_fix``. Re‑implement the original behaviour.
++    from urllib.parse import quote, unquote, urlsplit, urlunsplit
++
++    def url_fix(url, charset="utf-8", errors="replace"):
++        """Return a URL with unsafe characters percent‑encoded.
++
++        This implementation mirrors the behaviour of ``werkzeug.urls.url_fix``
++        from the pre‑3.0 releases: it splits the URL, unquotes any existing
++        percent‑escapes, then re‑quotes the path, query and fragment components
++        while preserving the characters that are safe in each part.
++        """
++        # Split the URL into its components.
++        scheme, netloc, path, query, fragment = urlsplit(url)
++
++        # Re‑quote each component. ``quote`` leaves characters in ``safe``
++        # untouched; we keep the original safe sets used by Werkzeug.
++        path = quote(unquote(path, encoding=charset, errors=errors), safe="/%")
++        query = quote(unquote(query, encoding=charset, errors=errors), safe="=&?/%")
++        fragment = quote(unquote(fragment, encoding=charset, errors=errors), safe="=&?/%")
++
++        return urlunsplit((scheme, netloc, path, query, fragment))
+ 
+ 
+ def clean(url):
+-    """Normalise a user-supplied URL before storing it."""
++    """Normalise a user‑supplied URL before storing it."""
+     return url_fix(url)
+diff --git a/requirements.txt b/requirements.txt
+index d82a8af..e1eeb5e 100644
+--- a/requirements.txt
++++ b/requirements.txt
+@@ -1,2 +1,2 @@
+ Flask==2.3.3
+-Werkzeug==2.3.8
++Werkzeug==3.1.9

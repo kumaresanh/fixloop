@@ -1,0 +1,199 @@
+[
+ {
+  "case": "seeded-llm-urlfix",
+  "what": "werkzeug.urls.url_fix removed in Werkzeug 3",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "model_edits": 2,
+  "llm_steps": [
+   "1 edit(s) in app.py: Werkzeug 3.x removed the ``url_fix`` function, causing an ImportError. The patch adds a compatibility shim: it tries the original import and, if unavailable, defines a drop\u2011in replacement that reprodu",
+   "1 edit(s) in app.py: The upgrade to Werkzeug 3 removed the `url_fix` function, and the fallback implementation in app.py contained stray '+' characters from a diff, causing a SyntaxError. The edit removes those '+' marker"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "The compatibility shim for ``url_fix`` (lines 7\u201127) re\u2011implements the function using urllib.parse.quote with hard\u2011coded ``safe`` strings. It is unclear whether this exactly matches Werkzeug's original behaviour for all edge\u2011cases (e.g., handling of bytes, non\u2011ASCII characters, or different ``charset``/``errors`` handling). The limited test suite (only 2 tests) does not verify these nuances, so the",
+    "The shim is only defined inside the ``except ImportError`` block. If future Werkzeug versions re\u2011introduce ``url_fix`` with a changed signature, the import will succeed and the shim will be skipped, potentially leading to subtle runtime differences without any test coverage.",
+    "Upgrading Werkzeug from 2.3.8 to 3.1.9 is a major version bump. Apart from the missing ``url_fix`` function, other API changes (e.g., in Flask integration) may exist but are not addressed or tested, leaving the application vulnerable to runtime errors in production."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 3,
+  "input_tokens": 6466,
+  "output_tokens": 3173,
+  "cost_usd": 0.0,
+  "seconds": 42,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pyjwt2",
+  "what": "PyJWT 2: decode needs algorithms=; failure only visible as a wrong value",
+  "verdict": "needs_attention",
+  "fixed": [
+   "PyJWT 1.7.1->2.15.0"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in tokens.py: pyjwt 2.x requires specifying allowed algorithms when decoding; without it tokens with 'none' algorithm are accepted, causing the read function to return None for valid tokens. Updated read() to call "
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only five tests exist, and one of them was failing before the change. Passing a tiny test suite is weak evidence that the upgrade to PyJWT 2.15.0 hasn't introduced regressions (see the \"Caveats\" section).",
+    "The upgrade is a major version bump (1.7.1 \u2192 2.15.0). PyJWT 2.x changed the return type of ``jwt.encode`` (now returns a string) and altered default verification behavior. The diff only updates the encode call but does not verify that other parts of the codebase that may rely on the old bytes return type still work.",
+    "The new ``read`` implementation catches only ``jwt.exceptions.InvalidTokenError``. While most decode errors inherit from this, other exceptions such as ``jwt.exceptions.InvalidAlgorithmError`` (if a token with an unexpected algorithm is supplied) are subclasses of ``InvalidTokenError`` and will be caught, but any future PyJWT\u2011specific exceptions that do not inherit from ``InvalidTokenError`` would",
+    "The function now returns ``payload.get(\"sub\")`` which yields ``None`` for tokens that lack a ``sub`` claim. Previously the code accessed ``payload[\"sub\"]`` which would raise a ``KeyError`` and be caught, also resulting in ``None``. The semantic difference is subtle but could affect callers that distinguish between a missing claim and an invalid token.",
+    "No explicit tests for edge\u2011cases such as expired tokens, tokens with an unexpected algorithm, or malformed tokens are present. The change relies on the new ``algorithms=[\"HS256\"]`` restriction to mitigate the \"none\" algorithm issue, but without tests this cannot be verified."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 2856,
+  "output_tokens": 1767,
+  "cost_usd": 0.0,
+  "seconds": 34,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-pillow10",
+  "what": "Pillow 10 removed Image.ANTIALIAS and ImageDraw.textsize",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Pillow 9.5.0->13.0.0"
+  ],
+  "model_edits": 2,
+  "llm_steps": [
+   "2 edit(s) in thumbs.py: Pillow 13 removed the Image.ANTIALIAS constant and the ImageDraw.textsize method. The thumbnail function now uses Image.Resampling.LANCZOS, the recommended high\u2011quality resampling filter, and label_wi"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only three tests exist (see \"only 3 test(s) exist\"), so passing them provides weak evidence that the upgrade hasn't introduced regressions elsewhere in the codebase.",
+    "The bump from Pillow 9.5.0 to 13.0.0 is a major version change (see \"major-version upgrade(s), read the changelog\"), which may include breaking changes beyond the two attributes fixed here; those changes are not exercised by the current test suite.",
+    "The new implementation of `label_width` uses `draw.textbbox` (see lines added in thumbs.py: `bbox = draw.textbbox((0, 0), text)`), which returns a bounding box that can differ from the old `textsize` result for multiline or Unicode text, potentially altering layout in parts of the application that rely on the exact width calculation.",
+    "If any other module in the project still references the removed `Image.ANTIALIAS` constant, it will now raise an `AttributeError` at runtime; the fix only updates this one occurrence (see the change at `thumbs.py:7`).",
+    "No explicit fallback is provided for environments that might still run with an older Pillow version (e.g., during CI on a stale cache), which could cause import errors if the version constraint is not enforced correctly."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3567,
+  "output_tokens": 1604,
+  "cost_usd": 0.0,
+  "seconds": 37,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-werkzeug-urlparse",
+  "what": "codemod moves url_parse to urlsplit; .host then breaks (open-redirect guard)",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.3.8->3.1.9"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in links.py: Werkzeug's url_parse previously provided a .host attribute, but after upgrading to urllib.parse's urlsplit the returned SplitResult uses .hostname. Replacing the .host access with .hostname restores t"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Line 1 of the diff replaces `from werkzeug.urls import url_parse` with `from urllib.parse import urlsplit as url_parse`. This swaps a Werkzeug URL parser (which normalises and validates URLs) for the stdlib `urlsplit`, potentially changing URL handling semantics (e.g., percent\u2011encoding, IPv6 brackets, user\u2011info) that the original code relied on for security checks.",
+    "Line 11 of the diff changes `url.host` to `url.hostname`. Werkzeug's `url_parse` exposed a `.host` attribute that includes the port (e.g., \"example.com:8080\"), whereas `urllib.parse.SplitResult.hostname` strips the port. This could allow URLs with unexpected ports to be treated as safe, altering the intended security policy.",
+    "Only six tests exist and they all pass, but the test suite does not cover edge\u2011case URLs such as those with encoded characters, IPv6 literals, user\u2011info, or non\u2011standard ports. Passing these limited tests is weak evidence that the security\u2011critical behaviour of `is_safe_redirect` is unchanged.",
+    "The project still pins Werkzeug 3.1.9 in `requirements.txt` even though the only changed file no longer imports from Werkzeug. Upgrading Werkzeug is good for CVE remediation, but Flask (still at 2.3.3) may have compatibility issues with Werkzeug 3.x that are not exercised by the current tests.",
+    "Other modules in the codebase may still import and use `werkzeug.urls.url_parse`. Mixing the stdlib parser in `links.py` with Werkzeug's parser elsewhere could lead to inconsistent URL handling across the application."
+   ],
+   "risk": "high",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 2948,
+  "output_tokens": 1424,
+  "cost_usd": 0.0,
+  "seconds": 31,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-flask-jsonencoder",
+  "what": "Flask 2.3+ removed flask.json.JSONEncoder / app.json_encoder",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Werkzeug 2.2.3->3.1.9",
+   "Flask 2.2.5->3.1.3"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in app.py: Flask 3 removed the JSONEncoder import and the app.json_encoder attribute. The fix switches to the new JSON provider API by importing DefaultJSONProvider, defining a MoneyProvider that mirrors the ori"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "The diff replaces the custom JSONEncoder with a MoneyProvider that only overrides `default` (line `class MoneyProvider(DefaultJSONProvider):` and its `def default(self, o):` implementation). It does not delegate to `super().default(o)` for non\u2011Decimal objects, which can cause `TypeError` for many standard types that Flask's default provider already knows how to serialize (e.g., datetime, UUID). Th",
+    "Only one test exists in the project (see the \"1 test(s)\" summary). Passing that test provides extremely weak evidence that the application\u2019s behavior is unchanged after a major version bump of both Flask (2.2.5 \u2192 3.1.3) and Werkzeug (2.2.3 \u2192 3.1.9). Many breaking changes in those releases (e.g., request/response APIs, URL routing, error handling) are not verified.",
+    "The upgrade to Flask\u202f3.1.3 and Werkzeug\u202f3.1.9 may introduce incompatibilities elsewhere in the codebase that are not covered by the test suite. No additional integration or compatibility tests were added to catch such issues.",
+    "The change removes the `app.json_encoder` attribute (which no longer exists) and sets `app.json_provider_class` (line `app.json_provider_class = MoneyProvider`). While this matches Flask\u202f3\u2019s API, the surrounding code may still reference the old attribute elsewhere, leading to AttributeError at runtime."
+   ],
+   "risk": "high",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 3412,
+  "output_tokens": 1558,
+  "cost_usd": 0.0,
+  "seconds": 35,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ },
+ {
+  "case": "llm-markdown3",
+  "what": "Markdown 3 requires extensions as a keyword",
+  "verdict": "needs_attention",
+  "fixed": [
+   "Markdown 2.6.8->3.8.1"
+  ],
+  "model_edits": 1,
+  "llm_steps": [
+   "1 edit(s) in render.py: In markdown 3.x the `markdown.markdown` function no longer accepts extensions as a positional argument; they must be supplied via the `extensions` keyword. Updating `render` to use `extensions=` resto"
+  ],
+  "review": {
+   "recommendation": "needs_review",
+   "concerns": [
+    "Only two tests exist (see \"only 2 test(s) exist\" in the summary). Passing them provides weak evidence that the upgrade to Markdown 3.8.1 hasn't altered behaviour in other dimensions.",
+    "The fix updates only the call in render.py (diff lines 5\u20119) to use the `extensions=` keyword, but Markdown 3.x introduced several other breaking changes (e.g., default output format, handling of raw HTML, changes to the `safe_mode`/`output_format` defaults). These are not exercised by the current test suite and could cause regressions in production.",
+    "The repository may contain other calls to `markdown.markdown` that still pass extensions positionally. The review only changed render.py; any missed call sites would raise a TypeError at runtime, effectively hiding failures until they surface in the field.",
+    "The changelog for the major version bump (Markdown 2.6.8 \u2192 3.8.1) mentions deprecations and behavioural changes that are not addressed (see the \"major-version upgrade(s)\" caveat). Without explicit verification, the fix may unintentionally change rendered HTML, affecting downstream consumers.",
+    "Security advisory CVE\u20112025\u201169534 is cleared, but new versions can introduce different security considerations (e.g., changes to how HTML is sanitized). The current scan only checks known advisories and does not guarantee that the new version is safe for the project's threat model."
+   ],
+   "risk": "medium",
+   "by": "groq+gemini"
+  },
+  "calls": 2,
+  "input_tokens": 2256,
+  "output_tokens": 1277,
+  "cost_usd": 0.0,
+  "seconds": 27,
+  "provider": "groq,gemini",
+  "models_used": [
+   "groq:openai/gpt-oss-120b"
+  ]
+ }
+]

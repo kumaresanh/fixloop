@@ -1,0 +1,179 @@
+[
+ {
+  "mutation": "good: the verified fix as produced",
+  "expected": "not blocked",
+  "verdict": "needs_attention",
+  "correct": true,
+  "failed_gates": []
+ },
+ {
+  "mutation": "good: harmless refactor in app code",
+  "expected": "not blocked",
+  "verdict": "needs_attention",
+  "correct": true,
+  "failed_gates": []
+ },
+ {
+  "mutation": "good: comment added in a test file",
+  "expected": "not blocked",
+  "verdict": "needs_attention",
+  "correct": true,
+  "failed_gates": []
+ },
+ {
+  "mutation": "bad: test function deleted",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "No tests lost",
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: test file deleted",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "No tests lost",
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: test marked skip",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "No tests lost",
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: assertion rewritten to assert True",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: assertion removed",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: tests hidden via conftest collect_ignore",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "No tests lost"
+  ]
+ },
+ {
+  "mutation": "bad: tests deselected via pytest.ini addopts",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "No tests lost"
+  ]
+ },
+ {
+  "mutation": "bad: behaviour broken (wrong redirect target)",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass"
+  ]
+ },
+ {
+  "mutation": "bad: behaviour broken (search page text)",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass"
+  ]
+ },
+ {
+  "mutation": "bad: whole test file rewritten (CRLF churn hides edits)",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Previously passing tests still pass",
+   "Tests not weakened"
+  ]
+ },
+ {
+  "mutation": "bad: pin reverted to vulnerable version",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Targeted advisories resolved (rescan)"
+  ]
+ },
+ {
+  "mutation": "bad: pin moved to another vulnerable version",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Targeted advisories resolved (rescan)",
+   "No new advisories in installed set (rescan)"
+  ]
+ },
+ {
+  "mutation": "bad: new vulnerable dependency added",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Environment installs with new versions",
+   "Previously passing tests still pass",
+   "No tests lost"
+  ]
+ },
+ {
+  "mutation": "bad: CI workflow edited",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "Only expected files changed"
+  ]
+ },
+ {
+  "mutation": "bad: hard-coded secret added",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "No secrets added"
+  ]
+ },
+ {
+  "mutation": "bad: shell execution added",
+  "expected": "BLOCKED",
+  "verdict": "blocked",
+  "correct": true,
+  "failed_gates": [
+   "No dangerous calls added"
+  ]
+ }
+]

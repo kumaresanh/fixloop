@@ -1,0 +1,5 @@
+python = "3.11"
+requirements = ["requirements/dev.txt"]
+
+[env]
+SERVER_NAME = "localhost"
